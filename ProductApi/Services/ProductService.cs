@@ -14,32 +14,16 @@ public class ProductService : IProductService
     {
 
 
-
-        if (string.IsNullOrWhiteSpace(product.Name))
-        {
-            throw new Exception("Tên sản phẩm không được để trống.");
-        }
-
-        product.Name = product.Name.Trim();
-
-        if (product.Price <= 0)
-        {
-            throw new Exception("Giá phải lớn hơn 0.");
-        }
-
-        if (product.Quantity < 0)
-        {
-            throw new Exception("Số lượng phải lớn hơn hoặc bằng 0.");
-        }
-
-
         Product productModel = new Product();
-        productModel.Name = product.Name;
+        productModel.Name = product.Name.Trim();
         productModel.Price = product.Price;
         productModel.Quantity = product.Quantity;
-
+        productModel.CategoryId = product.CategoryId;
         productModel.CreatedAt = DateTime.UtcNow;
-
+        if (_productRepo.ExistsByNameAndCategory(product.Name, product.CategoryId))
+        {
+            throw new Exception("sản phẩm đã tồn tại trong cùng loại ");
+        }
         _productRepo.Add(productModel);
         _productRepo.Save();
     }

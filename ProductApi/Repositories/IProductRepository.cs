@@ -13,5 +13,6 @@ public interface IProductRepository
     void Delete(int id);
     bool Exists(int id);
     void Save();
+    bool ExistsByNameAndCategory(string name, int categoryId);
 
 }

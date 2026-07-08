@@ -59,6 +59,12 @@ public class ProductRepository : IProductRepository
             _context.Products.Remove(product);
         }
     }
+    public bool ExistsByNameAndCategory(string name, int categoryId)
+    {
+        return _context.Products.Any(p =>
+            p.Name == name &&
+            p.CategoryId == categoryId);
+    }
 
     public void Save()
     {

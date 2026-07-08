@@ -12,4 +12,9 @@ public class ProductCreateDto
 
     [Range(0, int.MaxValue, ErrorMessage = "Số lượng không được âm")]
     public int Quantity { get; set; }
+
+    [Required(ErrorMessage = "Category là bắt buộc")]
+    [Range(1, int.MaxValue, ErrorMessage = "CategoryId phải lớn hơn 0")]
+    public int CategoryId { get; set; }
+
 }
