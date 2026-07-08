@@ -10,4 +10,6 @@ namespace ProductApi.Controllers;
     {
          return Ok("Đây là hàm get");
     }
+    
+
 }
