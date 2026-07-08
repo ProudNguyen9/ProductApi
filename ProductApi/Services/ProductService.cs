@@ -87,6 +87,7 @@ public class ProductService : IProductService
               Name = p.Name,
               Price = p.Price,
               Quantity = p.Quantity,
+              CategoryName = p.Category?.Name ?? string.Empty,
               CreatedAt = p.CreatedAt,
               UpdatedAt = p.UpdatedAt
           })
@@ -108,6 +109,7 @@ public class ProductService : IProductService
             Name = product.Name,
             Price = product.Price,
             Quantity = product.Quantity,
+            CategoryName = product.Category?.Name ?? string.Empty,
             CreatedAt = product.CreatedAt,
             UpdatedAt = product.UpdatedAt
         };

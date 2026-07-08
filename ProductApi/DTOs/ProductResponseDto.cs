@@ -10,6 +10,8 @@ public class ProductResponseDto
 
     public int Quantity { get; set; }
 
+    public string CategoryName { get; set; } = string.Empty;
+
     public DateTime CreatedAt { get; set; }
 
     public DateTime? UpdatedAt { get; set; }

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using ProductApi.Data;
 using ProductApi.Models;
 
@@ -14,7 +15,9 @@ public class ProductRepository : IProductRepository
 
     public List<Product> GetAll(string? search, int page = 1, int pageSize = 5)
     {
-        var query = _context.Products.AsQueryable();
+        var query = _context.Products
+            .Include(p => p.Category)
+            .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -30,7 +33,9 @@ public class ProductRepository : IProductRepository
 
     public Product? GetById(int id)
     {
-        return _context.Products.Find(id);
+        return _context.Products
+            .Include(p => p.Category)
+            .FirstOrDefault(p => p.Id == id);
     }
 
     public void Add(Product product)
